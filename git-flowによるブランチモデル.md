@@ -1,4 +1,4 @@
-[# git-flow](https://atmarkit.itmedia.co.jp/ait/articles/1708/01/news015.html)による開発フロー
+# [git-flow](https://atmarkit.itmedia.co.jp/ait/articles/1708/01/news015.html)による開発フロー
 
 １．新規リポジトリを作った時点でdevelopブランチを作成
 
