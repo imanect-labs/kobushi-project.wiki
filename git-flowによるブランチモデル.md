@@ -2,14 +2,20 @@
 
 １．新規リポジトリを作った時点でdevelopブランチを作成
 
+<br>
+
 2.機能やページ追加等はfeature/○○ブランチを作成（機能ごとに作成する）
 
   [`$ git branch <新しいブランチ名>　<分岐元のブランチ名>`](https://blog.inouetakuya.info/entry/20120826/1345979787)
 
-  ex)'$ git branch feature/new develop`
+  ex)`$ git branch feature/new develop`
 
-3.作業ごとにcommit 、定期的に（進捗がわかる程度に作業が進んだら）push、機能が完成したらプルリクエストする。
+<br>
+
+3.作業ごとにcommit 、定期的に（進捗がわかる程度に作業が進んだら）push、機能が完成したらプルリクエストする。  
   ※コミットやブランチをひとまとめにしたい場合、[`$ git rebase`](https://www.sejuku.net/blog/71919)をしてもよい。
+
+<br>
 
 4.レビューを見て修正していき、プルリクエストが通ったら、devlopブランチにmergeし、元のfeature/○○ブランチは削除。
 
