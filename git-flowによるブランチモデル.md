@@ -1,19 +1,19 @@
 # [git-flow](https://atmarkit.itmedia.co.jp/ait/articles/1708/01/news015.html)による開発フロー
 
-⚠️ <br>
+⚠️
 **以下の内容は__git通常コマンドを用いた__開発の仕方です<br>**
 **git flow専用コマンドを用いた開発を優先してください。→**[git flow cheatsheet](https://danielkummer.github.io/git-flow-cheatsheet/index.ja_JP.html)
-<br>
-<br>
 
-１．新規リポジトリを作った時点でdevelopブランチを作成
+１．git-flowをインストールする
 
-<br>
-<br>
+`$git flow init`
 
-2.機能やページ追加等はfeature/○○ブランチを作成（機能ごとに作成する）
-<br>
-<br>
+2.developブランチの作成及びfeature/○○ブランチのdevelopブランチからの分岐
+
+`$git flow feature start`
+
+
+
   [`$ git branch <新しいブランチ名>　<分岐元のブランチ名>`](https://blog.inouetakuya.info/entry/20120826/1345979787)
 
   ex)`$ git branch feature/new develop`
