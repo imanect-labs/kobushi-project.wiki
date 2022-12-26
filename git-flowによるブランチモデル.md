@@ -8,43 +8,98 @@
 
 `$git flow init`
 
-2.developブランチの作成及びfeature/○○ブランチのdevelopブランチからの分岐
+# 2.機能開発
 
-`$git flow feature start`
+2-0.developブランチの作成及びfeatureブランチのdevelopブランチからの分岐
 
+`$git branch develop`
 
+`$git branch feature/[Sample-branch]`
 
-  [`$ git branch <新しいブランチ名>　<分岐元のブランチ名>`](https://blog.inouetakuya.info/entry/20120826/1345979787)
+(`$git flow feature start [Sample-branch]`)←上記二つを同時にできる
 
-  ex)`$ git branch feature/new develop`
+2-1.developブランチ及びfeatureブランチをリモートで作成
 
-<br>
-<br>
+`$git push -u origin develop`
 
-3.作業ごとにcommit 、定期的に（進捗がわかる程度に作業が進んだら）push、機能が完成したらプルリクエストする。  
-<br>
-  ※コミットやブランチをひとまとめにしたい場合、[`$ git rebase`](https://www.sejuku.net/blog/71919)をしてもよい。
+`$git push -u origin feature/Sample-branch`
 
-<br>
-<br>
+2-2.各featureブランチで開発する
 
-4.レビューを見て修正していき、プルリクエストが通ったら、devlopブランチにmergeし、元のfeature/○○ブランチは削除。
-<br>
-<br>
-### -リリース時-
+2-3.`add`(ファイルのステージング)して、`commit`（ローカルブランチに保存）する
 
-<br>
-<br>
-5.リリースするときにreleaseブランチを作成。細かいバグ修正やテキストの更新を行う。
-  `$ git branch release develop`
+`$git add .`
 
-<br>
-<br>
+`$git commit -m [Commit-name]`
 
-6.リリースブランチをpushして、プルリクエストする。
+2-4.定期的に`push`（リモートブランチに保存）する
 
-<br>
-<br>
+`$git push `
+
+(`$git flow feature publish Sample-branch`)
+
+2-5.プルリクエストの前に`fetch`(ブランチの状態を最新のものに)する
+
+`$git checkout develop`(ローカルのdevelopブランチに移動)
+
+`$git fetch`(ローカルのdevelopブランチ内で行う)
+
+2-6.その後`rebase`（変更点をリモートのdevelopブランチに反映）する
+
+`$git rebase origin origin/develop`
+
+※コンフリクト（競合）した場合、featureブランチの方を修正し、`add`と`rebase --continue`を競合がなくなるまで繰り返す。
+
+`$git add .`
+
+`$git rebase --continue`
+
+2-7.競合がなくなったら、リモートのfeatureブランチに`push`する。
+
+`$git push `
+
+(`$git flow feature publish Sample-branch`)
+
+2-8.githubからプルリクエストを行う。
+
+`develop <- feature/[Sample-branch]`
+
+レビュワーから変更のコメントがあれば修正し、2-6,7を行う
+
+2-9.承認されたら、`merge`を行う。
+
+2-10.ローカルにリモートのdevelopブランチの内容を`pull`(反映)する。
+
+`$git checkout develop`
+
+`$git pull`
+
+2-11.ローカルおよびリモートのfeatureブランチを削除する
+
+`$git branch -d feature/Sample-branch`
+
+'$git branch -d origin/feature/Sample-branch`
+
+(`$git flow feature finish Sample-branch `は使わないでほしい)
+
+#　3.リリース
+
+3-0.releaseブランチを作成
+
+`$ git branch release/[Realease-branch] develop`
+
+(`$git flow release start [Release-branch]`)
+
+3-1.releaseブランチをリモートに上げるプルリクエストする。
+
+`$git push `
+
+3-2.githubからプルリクエストを行う
+
+`main <- release/[Release-branch]`
+
+3-3.プルリクエストが通ったら、mainとdevelopに`merge`する。
+
 7.プルリクエストが通ったら、mainブランチとdevelopブランチにmergeし、ver.を[タグ付け](https://howpon.com/7676)する。releaseブランチは削除。
 
 <br>
